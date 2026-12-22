@@ -1,0 +1,15 @@
+name: Rappor Security
+on:
+  pull_request:
+    branches:
+      - 'qa/t408-56bd496138c9-base'
+
+permissions: {}
+
+jobs:
+  analyze:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      id-token: write
+    uses: 'renersilv/rappor-security-lab/.github/workflows/rappor-t408.yml@qa/t408-56bd496138c9-base'
